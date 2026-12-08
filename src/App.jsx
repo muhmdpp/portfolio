@@ -1,61 +1,143 @@
-import { profile, about, skills, projects, experience } from './data'
+import { useState } from 'react'
+import {
+  profile, pipeline, stats, ticker, projects, experience,
+  skills, education, certifications, achievements,
+} from './data'
+
+const NAV = [
+  ['Work', '#work'],
+  ['Experience', '#experience'],
+  ['Skills', '#skills'],
+  ['Education', '#education'],
+]
 
 function Nav() {
+  const [open, setOpen] = useState(false)
   return (
     <header className="nav">
-      <a href="#top" className="logo">{profile.name.split(' ')[0]}<span>.</span></a>
-      <nav>
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        {experience.length > 0 && <a href="#experience">Experience</a>}
-        <a href="#contact">Contact</a>
+      <a href="#top" className="logo"><span className="logo-mark">&lt;/&gt;</span>{profile.short}</a>
+      <nav className={open ? 'open' : ''}>
+        {NAV.map(([label, href]) => (
+          <a key={href} href={href} onClick={() => setOpen(false)}>{label}</a>
+        ))}
       </nav>
+      <a className="nav-cta" href="#contact">Let's talk →</a>
+      <button className="burger" aria-label="Menu" onClick={() => setOpen(!open)}>☰</button>
     </header>
   )
 }
 
 function Hero() {
   return (
-    <section id="top" className="hero">
-      <p className="eyebrow">Hi, I'm</p>
-      <h1>{profile.name}</h1>
-      <h2>{profile.role}</h2>
-      <p className="tagline">{profile.tagline}</p>
-      <div className="cta">
-        <a className="btn primary" href="#projects">View my work</a>
-        <a className="btn" href="#contact">Get in touch</a>
+    <section id="top" className="hero grid-bg">
+      <div className="wrap hero-inner">
+        <div className="hero-copy">
+          <span className="pill"><i className="dot" /> {profile.roles[0]}</span>
+          <h1>Muhammad<br /><span className="hl">P P</span></h1>
+          <ul className="roles">
+            {profile.roles.slice(1).map((r) => <li key={r}>{r}</li>)}
+          </ul>
+          <p className="lead">{profile.summary}</p>
+          <div className="cta">
+            <a className="btn btn-orange" href="#work">See what I've shipped</a>
+            <a className="btn" href={`mailto:${profile.email}`}>Email me</a>
+          </div>
+        </div>
+
+        <div className="terminal-wrap">
+          <span className="sticker">Since<br />2023</span>
+          <div className="terminal box">
+            <div className="term-bar">
+              <i /><i /><i />
+              <span>~/client-project</span>
+            </div>
+            <pre className="term-body">
+              <span className="prompt">$</span> ship --to production{'\n'}
+              {pipeline.map((s) => (
+                <span key={s.text} className={s.done ? 'ok' : 'loop'}>
+                  {s.done ? '✓' : '↻'} {s.text}{'\n'}
+                </span>
+              ))}
+              <span className="prompt">$</span> <span className="caret">▍</span>
+            </pre>
+          </div>
+        </div>
       </div>
     </section>
   )
 }
 
-function About() {
+function Ticker() {
+  const row = [...ticker, ...ticker]
   return (
-    <section id="about">
-      <h3 className="section-title">About</h3>
-      <p className="lead">{about}</p>
-      <ul className="skills">
-        {skills.map((s) => <li key={s}>{s}</li>)}
-      </ul>
+    <div className="ticker" aria-hidden="true">
+      <div className="ticker-track">
+        {row.map((t, i) => <span key={i}>{t} <b>✦</b></span>)}
+      </div>
+    </div>
+  )
+}
+
+function Stats() {
+  return (
+    <section className="stats wrap">
+      {stats.map((s, i) => (
+        <div className={`stat box tone-${['orange', 'mint', 'yellow', 'blue'][i]}`} key={s.label}>
+          <strong>{s.value}</strong>
+          <span>{s.label}</span>
+        </div>
+      ))}
     </section>
   )
 }
 
-function Projects() {
+function SectionHead({ tag, title, children }) {
   return (
-    <section id="projects">
-      <h3 className="section-title">Projects</h3>
-      <div className="grid">
-        {projects.map((p) => (
-          <article className="card" key={p.title}>
-            <h4>{p.title}</h4>
-            <p>{p.description}</p>
-            <ul className="tags">{p.tech.map((t) => <li key={t}>{t}</li>)}</ul>
-            {(p.live || p.code) && (
-              <div className="links">
-                {p.live && <a href={p.live} target="_blank" rel="noreferrer">Live ↗</a>}
-                {p.code && <a href={p.code} target="_blank" rel="noreferrer">Code ↗</a>}
-              </div>
+    <div className="section-head">
+      <span className="tag">{tag}</span>
+      <h2>{title}</h2>
+      {children}
+    </div>
+  )
+}
+
+function Work() {
+  const cats = ['All', ...new Set(projects.map((p) => p.category))]
+  const [filter, setFilter] = useState('All')
+  const shown = filter === 'All' ? projects : projects.filter((p) => p.category === filter)
+  return (
+    <section id="work" className="wrap">
+      <SectionHead tag="01 / Work" title="Things I've shipped">
+        <div className="filters">
+          {cats.map((c) => (
+            <button key={c} className={c === filter ? 'active' : ''} onClick={() => setFilter(c)}>
+              {c}
+              <small>{c === 'All' ? projects.length : projects.filter((p) => p.category === c).length}</small>
+            </button>
+          ))}
+        </div>
+      </SectionHead>
+
+      <div className="projects">
+        {shown.map((p) => (
+          <article className={`project box tone-${p.tone}`} key={p.title}>
+            <div className="project-top">
+              <span className="status">{p.status}</span>
+              <span className="cat">{p.category}</span>
+            </div>
+            <h3>{p.title}</h3>
+            <p className="subtitle">{p.subtitle}</p>
+            <p className="role">{p.role}</p>
+            <dl>
+              {p.problem && (<><dt>Problem</dt><dd>{p.problem}</dd></>)}
+              <dt>Built</dt><dd>{p.built}</dd>
+              <dt>Result</dt><dd className="result">{p.result}</dd>
+            </dl>
+            <ul className="chips">{p.tags.map((t) => <li key={t}>{t}</li>)}</ul>
+            {p.link && (
+              <a className="btn btn-sm" href={p.link.url} target="_blank" rel="noreferrer">
+                {p.link.label} ↗
+              </a>
             )}
           </article>
         ))}
@@ -65,40 +147,113 @@ function Projects() {
 }
 
 function Experience() {
-  if (!experience.length) return null
   return (
-    <section id="experience">
-      <h3 className="section-title">Experience</h3>
-      {experience.map((e) => (
-        <div className="job" key={e.role + e.company}>
-          <div className="job-head">
-            <h4>{e.role} · <span>{e.company}</span></h4>
-            <span className="period">{e.period}</span>
+    <section id="experience" className="wrap">
+      <SectionHead tag="02 / Experience" title="Where I've worked" />
+      <ol className="timeline">
+        {experience.map((e) => (
+          <li key={e.role} className={e.current ? 'current' : ''}>
+            <div className="job box">
+              <div className="job-head">
+                <div>
+                  <h3>{e.role}</h3>
+                  <p className="org">{e.org} · {e.place}</p>
+                </div>
+                <span className="period">{e.current && <i className="dot" />}{e.period}</span>
+              </div>
+              {e.groups.map((g, i) => (
+                <div className="job-group" key={i}>
+                  {g.title && <h4>{g.title}{g.note && <span> · {g.note}</span>}</h4>}
+                  <ul>{g.points.map((pt) => <li key={pt}>{pt}</li>)}</ul>
+                </div>
+              ))}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+  )
+}
+
+function Skills() {
+  return (
+    <section id="skills" className="wrap">
+      <SectionHead tag="03 / Skills" title="My toolkit" />
+      <div className="skills">
+        {skills.map((s, i) => (
+          <div className={`skill box tone-${['orange', 'mint', 'yellow', 'blue'][i % 4]}`} key={s.group}>
+            <h3>{s.group}</h3>
+            <ul className="chips">{s.items.map((it) => <li key={it}>{it}</li>)}</ul>
           </div>
-          <ul>{e.points.map((pt) => <li key={pt}>{pt}</li>)}</ul>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+function Education() {
+  return (
+    <section id="education" className="wrap">
+      <SectionHead tag="04 / Education & Recognition" title="Learning, on record" />
+      <div className="edu-grid">
+        <div className="edu box">
+          <div className="edu-score">
+            <strong>{education.cgpa}</strong>
+            <span>/10 CGPA</span>
+            <em>{education.distinction}</em>
+          </div>
+          <div>
+            <span className="period">{education.period}</span>
+            <h3>{education.degree}</h3>
+            <p className="org">{education.school}</p>
+            <p className="muted">{education.coursework}</p>
+            <ul className="honors">
+              {education.honors.map((h) => <li key={h}>★ {h}</li>)}
+            </ul>
+          </div>
         </div>
-      ))}
+
+        <div className="side-col">
+          <div className="list-card box">
+            <h3 className="list-head tone-yellow">Achievements</h3>
+            <ul>
+              {achievements.map((a) => (
+                <li key={a.title}><b>🏆 {a.title}</b><span>{a.detail}</span></li>
+              ))}
+            </ul>
+          </div>
+          <div className="list-card box">
+            <h3 className="list-head tone-mint">Certifications</h3>
+            <ul>
+              {certifications.map((c) => (
+                <li key={c.name}>
+                  <b>{c.name}</b>
+                  <span>{c.issuer}{c.note && ` · ${c.note}`}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
     </section>
   )
 }
 
 function Contact() {
   return (
-    <section id="contact" className="contact">
-      <h3 className="section-title">Contact</h3>
-      <p className="lead">Open to opportunities, collaborations and design work. Say hi!</p>
-      <a className="btn primary" href={`mailto:${profile.email}`}>{profile.email}</a>
-      <p className="meta">
-        {profile.phones.map((ph) => (
-          <a key={ph} href={`tel:${ph.replace(/\s/g, '')}`}>{ph}</a>
-        ))}
-        <span>{profile.location}</span>
-      </p>
-      <div className="socials">
-        <a href={profile.resume} target="_blank" rel="noreferrer">Résumé</a>
-        {profile.socials.map((s) => (
-          <a key={s.label} href={s.url} target="_blank" rel="noreferrer">{s.label}</a>
-        ))}
+    <section id="contact" className="contact grid-bg">
+      <div className="wrap contact-inner">
+        <div>
+          <span className="tag tag-dark">05 / Contact</span>
+          <h2>Got a business problem?<br />Let's ship the fix.</h2>
+        </div>
+        <div className="contact-actions">
+          <a className="btn btn-ink" href={`mailto:${profile.email}`}>{profile.email} →</a>
+          <div className="socials">
+            <a className="btn btn-sm" href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>
+            <a className="btn btn-sm" href={profile.github} target="_blank" rel="noreferrer">GitHub ↗</a>
+          </div>
+        </div>
       </div>
     </section>
   )
@@ -110,12 +265,18 @@ export default function App() {
       <Nav />
       <main>
         <Hero />
-        <About />
-        <Projects />
+        <Ticker />
+        <Stats />
+        <Work />
         <Experience />
+        <Skills />
+        <Education />
         <Contact />
       </main>
-      <footer>© {new Date().getFullYear()} {profile.name}</footer>
+      <footer>
+        <span className="logo"><span className="logo-mark">&lt;/&gt;</span>{profile.short}</span>
+        <span>© {new Date().getFullYear()} {profile.name}. Built with React.</span>
+      </footer>
     </>
   )
 }
