@@ -1,51 +1,52 @@
 // Edit everything about you here.
 export const profile = {
-  name: 'Your Name',
-  role: 'Software Developer',
-  tagline: 'I build fast, clean web apps and enjoy turning ideas into products.',
-  email: 'you@example.com',
-  github: 'https://github.com/muhmdpp',
-  linkedin: 'https://linkedin.com/in/your-handle',
-  resume: '#',
+  name: 'Muhammad P P',
+  role: 'Computer Science Engineering Student | Designer',
+  tagline:
+    "Welcome to my personal website. Here you'll get to know who I am and explore the projects I've worked on.",
+  email: 'connect.mhdpp@gmail.com',
+  phones: ['+91 9645682530', '+91 6282021848'],
+  location: 'Kozhikode, Kerala, India',
+  resume: 'https://resume.io/r/v8lLYm0Ad',
+  socials: [
+    { label: 'GitHub', url: 'https://github.com/muhmdpp' },
+    { label: 'LinkedIn', url: 'https://www.linkedin.com/in/muhammadpp/' },
+    { label: 'Instagram', url: 'https://www.instagram.com/muhmdpp/' },
+    { label: 'Twitter', url: 'https://twitter.com/mhd_pp' },
+    { label: 'Facebook', url: 'https://www.facebook.com/mohd.velliyode' },
+  ],
 }
 
 export const about =
-  "I'm a developer who loves building things for the web. I work mostly with JavaScript, React and Node.js, and I care about good UX, readable code and shipping quickly."
+  'As a computer science engineering student, I am deeply passionate about technology and have a solid foundation in C, Java and Python. I also have a keen interest in graphic design and have honed my skills in Adobe Photoshop, Illustrator and InDesign through projects and self-study. I enjoy working with peers, attending tech conferences and taking part in hackathons. I look forward to exploring emerging technologies and applying my skills in both computer science and design to real-world challenges.'
 
 export const skills = [
-  'JavaScript', 'TypeScript', 'React', 'Node.js', 'Express',
-  'HTML', 'CSS', 'Tailwind', 'MongoDB', 'SQL', 'Git', 'REST APIs',
+  'Brand Design', 'UI/UX Design', 'Web Development',
+  'Java', 'Python', 'C',
+  'Photoshop', 'Illustrator', 'InDesign',
 ]
 
 export const projects = [
   {
-    title: 'Project One',
-    description: 'A short description of what this project does and the problem it solves.',
-    tech: ['React', 'Node.js'],
-    live: '#',
-    code: '#',
+    title: 'Brand Profile Website',
+    description:
+      "Sama Smart Store's brand profile site, showcasing the brand's values, mission and achievements.",
+    tech: ['Web Development', 'Brand Design'],
+    live: 'https://samasmartstore.com/',
   },
   {
-    title: 'Project Two',
-    description: 'A short description of what this project does and the problem it solves.',
-    tech: ['TypeScript', 'Express'],
-    live: '#',
-    code: '#',
+    title: 'AAGA (Team Project)',
+    description:
+      'AI Assisted Gardening Application, an ongoing team project building an intelligent gardening experience.',
+    tech: ['AI', 'App Development'],
   },
   {
-    title: 'Project Three',
-    description: 'A short description of what this project does and the problem it solves.',
-    tech: ['React', 'MongoDB'],
-    live: '#',
-    code: '#',
+    title: 'Train Ticket Booking System',
+    description:
+      'Handles multiple trains using HashMaps, with a user-friendly interface for a smooth booking experience.',
+    tech: ['Java'],
   },
 ]
 
-export const experience = [
-  {
-    role: 'Software Developer',
-    company: 'Company Name',
-    period: '2024 — Present',
-    points: ['What you built or improved.', 'Impact, numbers if you have them.'],
-  },
-]
+// Add entries here to show an Experience section.
+export const experience = []

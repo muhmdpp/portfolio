@@ -7,7 +7,7 @@ function Nav() {
       <nav>
         <a href="#about">About</a>
         <a href="#projects">Projects</a>
-        <a href="#experience">Experience</a>
+        {experience.length > 0 && <a href="#experience">Experience</a>}
         <a href="#contact">Contact</a>
       </nav>
     </header>
@@ -51,10 +51,12 @@ function Projects() {
             <h4>{p.title}</h4>
             <p>{p.description}</p>
             <ul className="tags">{p.tech.map((t) => <li key={t}>{t}</li>)}</ul>
-            <div className="links">
-              <a href={p.live} target="_blank" rel="noreferrer">Live ↗</a>
-              <a href={p.code} target="_blank" rel="noreferrer">Code ↗</a>
-            </div>
+            {(p.live || p.code) && (
+              <div className="links">
+                {p.live && <a href={p.live} target="_blank" rel="noreferrer">Live ↗</a>}
+                {p.code && <a href={p.code} target="_blank" rel="noreferrer">Code ↗</a>}
+              </div>
+            )}
           </article>
         ))}
       </div>
@@ -63,6 +65,7 @@ function Projects() {
 }
 
 function Experience() {
+  if (!experience.length) return null
   return (
     <section id="experience">
       <h3 className="section-title">Experience</h3>
@@ -83,12 +86,19 @@ function Contact() {
   return (
     <section id="contact" className="contact">
       <h3 className="section-title">Contact</h3>
-      <p className="lead">Open to opportunities and collaborations. Say hi!</p>
+      <p className="lead">Open to opportunities, collaborations and design work. Say hi!</p>
       <a className="btn primary" href={`mailto:${profile.email}`}>{profile.email}</a>
+      <p className="meta">
+        {profile.phones.map((ph) => (
+          <a key={ph} href={`tel:${ph.replace(/\s/g, '')}`}>{ph}</a>
+        ))}
+        <span>{profile.location}</span>
+      </p>
       <div className="socials">
-        <a href={profile.github} target="_blank" rel="noreferrer">GitHub</a>
-        <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
         <a href={profile.resume} target="_blank" rel="noreferrer">Résumé</a>
+        {profile.socials.map((s) => (
+          <a key={s.label} href={s.url} target="_blank" rel="noreferrer">{s.label}</a>
+        ))}
       </div>
     </section>
   )

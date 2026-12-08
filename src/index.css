@@ -77,3 +77,7 @@ footer { text-align: center; padding: 32px; color: var(--muted); font-size: 0.85
   .nav nav { gap: 12px; }
   .nav nav a { font-size: 0.85rem; }
 }
+
+.meta { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 20px; margin-top: 20px; color: var(--muted); }
+.meta a:hover { color: var(--accent); }
+.socials { flex-wrap: wrap; }
